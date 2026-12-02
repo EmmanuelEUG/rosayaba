@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Paleta Tradicional Orgánica de Guayaba y Meseta Chiapaneca */
+  --color-sol-oro: #FFE04A;
+  --color-sol-crema: #FFF994;
+  --color-hoja-lima: #CFD55F;
+  --color-rosa-guayaba: #FF9781;
+  --color-coral-barro: #E95543;
+  --color-olivo-monte: #939947;
+
+  /* Superficies artesanales */
+  --color-papel: #FCF8EE;
+  --color-lino: #F4ECDC;
+  --color-barro-oscuro: #241C14;
+  --color-cacao: #35291E;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FCF8EE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.paper-texture {
+  background-image: radial-gradient(
+    rgba(147, 153, 71, 0.11) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+.archival-duotone {
+  filter: grayscale(100%) sepia(36%) contrast(106%) brightness(97%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4ECDC;
+}
+::-webkit-scrollbar-thumb {
+  background: #939947;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E95543;
+}
