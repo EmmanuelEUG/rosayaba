@@ -1,15 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  prefersReducedMotion,
-  usePrefersReducedMotion,
-  useWebGLSupported,
-} from "@/components/three/webglSupport";
-import { RosayabaJourneyFallback } from "@/components/three/RosayabaJourneyFallback";
+import React from "react";
 import { RosayabaNav } from "@/components/RosayabaNav";
 import { HeroBrandSection } from "@/components/sections/HeroBrandSection";
 import { IdentitySection } from "@/components/sections/IdentitySection";
@@ -22,16 +13,6 @@ import {
   ScrollFrameCanvas,
   type ScrollBeat,
 } from "@/components/ScrollFrameCanvas";
-
-const RosayabaJourney3D = dynamic(
-  () => import("@/components/three/RosayabaJourney3D"),
-  {
-    ssr: false,
-    loading: () => <RosayabaJourneyFallback />,
-  },
-);
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CRAFT_JOURNEY_BEATS: ScrollBeat[] = [
   {
@@ -58,41 +39,16 @@ const CRAFT_JOURNEY_BEATS: ScrollBeat[] = [
 ];
 
 export function RosayabaExperience() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const scrollProgressRef = useRef(0);
-  const webglReady = useWebGLSupported();
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || prefersReducedMotion() || !rootRef.current) return;
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: rootRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        onUpdate: (self) => {
-          scrollProgressRef.current = self.progress;
-        },
-      });
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#FCF8EE] text-[#241C14]">
-      {/* Persistent 3D Spline Journey World behind content */}
-      {webglReady ? (
-        <RosayabaJourney3D
-          scrollProgressRef={scrollProgressRef}
-          reducedMotion={reducedMotion}
-        />
-      ) : (
-        <RosayabaJourneyFallback />
-      )}
-
+    <div
+      data-testid="rosayaba-static-bg"
+      className="paper-texture relative min-h-screen bg-[#FCF8EE] text-[#241C14]"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 12% 8%, rgba(255, 249, 148, 0.42) 0%, transparent 42%), radial-gradient(circle at 88% 22%, rgba(255, 151, 129, 0.16) 0%, transparent 38%), radial-gradient(circle at 50% 78%, rgba(207, 213, 95, 0.14) 0%, transparent 48%), radial-gradient(rgba(147, 153, 71, 0.1) 1px, transparent 0)",
+        backgroundSize: "100% 100%, 100% 100%, 100% 100%, 26px 26px",
+      }}
+    >
       <RosayabaNav />
 
       <main className="relative z-10">

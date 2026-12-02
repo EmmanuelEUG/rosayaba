@@ -69,7 +69,7 @@ describe("Rosayaba Brand, Assets, NOM-051 Labels & Interactive 3D Experience", (
     expect(
       screen.getByRole("heading", { level: 1, name: /Rosayaba/i }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("rosayaba-3d-fallback")).toBeInTheDocument();
+    expect(screen.getByTestId("rosayaba-static-bg")).toBeInTheDocument();
     expect(screen.getByTestId("jar-3d-fallback")).toBeInTheDocument();
     expect(
       screen.getByTestId("scroll-frame-canvas-viaje-artesanal"),

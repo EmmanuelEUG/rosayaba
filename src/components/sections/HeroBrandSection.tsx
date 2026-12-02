@@ -63,7 +63,7 @@ export function HeroBrandSection() {
               href="#identidad"
               className="group inline-flex items-center gap-2 rounded-full bg-[#E95543] px-6 py-3.5 text-sm font-semibold text-[#FCF8EE] shadow-[0_12px_28px_rgba(233,85,67,0.35)] transition hover:bg-[#D44432]"
             >
-              Seguir el recorrido 3D
+              Descubrir Rosayaba
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </a>
 
@@ -86,16 +86,58 @@ export function HeroBrandSection() {
           </div>
         </div>
 
-        {/* Right Floating Cue over 3D 40ml Jar Stage */}
-        <div className="flex flex-col items-center justify-end lg:col-span-5 lg:min-h-[460px] lg:items-end">
-          <div className="mt-auto rounded-2xl border border-[#FFE04A]/55 bg-[#241C14]/82 px-5 py-4 text-[#FCF8EE] shadow-xl backdrop-blur-md">
-            <p className="font-mono-code text-[10px] uppercase tracking-[0.22em] text-[#FFE04A]">
-              Navegación espacial 3D · 01 / 05
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#FCF8EE]/85">
-              Desliza hacia abajo: la cámara sigue nuestra ruta dorada en 3D
-              desde el frasco de 40 ml hasta las huertas de Comitán.
-            </p>
+        {/* Right Editorial Product Showcase */}
+        <div className="lg:col-span-5">
+          <div className="overflow-hidden rounded-3xl border-2 border-[#939947]/30 bg-[#FFFDF7] p-4 shadow-[0_24px_60px_rgba(36,28,20,0.1)]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#FFE04A]/50 bg-[#F4ECDC]">
+              <Image
+                src="/brand/frascos-reales.webp"
+                alt="Frascos artesanales de vidrio de 40 ml para el aderezo Rosayaba"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <span className="font-mono-code absolute top-3 left-3 rounded-full bg-[#241C14]/88 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FFE04A]">
+                Presentación · 40 ml
+              </span>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-[#939947]/25 bg-[#F4ECDC] p-3">
+              <p className="font-mono-code text-[10px] font-semibold uppercase tracking-[0.18em] text-[#666B2B]">
+                Etiqueta oficial NOM-051 · 2.5 cm
+              </p>
+              <div className="mt-2 overflow-hidden rounded-xl border border-[#241C14]/10 bg-white p-1.5 shadow-inner">
+                <Image
+                  src="/brand/etiqueta-envolvente-40ml.png"
+                  alt="Etiqueta envolvente profesional Rosayaba 40 ml"
+                  width={1394}
+                  height={295}
+                  className="h-auto w-full rounded"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-xl bg-[#FCF8EE] px-2 py-2.5 ring-1 ring-[#939947]/20">
+                <p className="font-display text-lg font-bold text-[#E95543]">5</p>
+                <p className="font-mono-code text-[9px] uppercase tracking-wider text-[#666B2B]">
+                  Ingredientes
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#FCF8EE] px-2 py-2.5 ring-1 ring-[#939947]/20">
+                <p className="font-display text-lg font-bold text-[#241C14]">40 ml</p>
+                <p className="font-mono-code text-[9px] uppercase tracking-wider text-[#666B2B]">
+                  Frasco mielero
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#FCF8EE] px-2 py-2.5 ring-1 ring-[#939947]/20">
+                <p className="font-display text-lg font-bold text-[#939947]">100%</p>
+                <p className="font-mono-code text-[9px] uppercase tracking-wider text-[#666B2B]">
+                  Artesanal
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

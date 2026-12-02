@@ -3,7 +3,7 @@
 import React, { Component, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { RosayabaHoneyJarMesh } from "@/components/three/RosayabaJourney3D";
+import { RosayabaHoneyJarMesh } from "@/components/three/RosayabaHoneyJarMesh";
 import { JarShowcaseFallback } from "@/components/three/JarShowcaseFallback";
 
 class JarErrorBoundary extends Component<
