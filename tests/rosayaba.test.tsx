@@ -4,13 +4,6 @@ import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/three/webglSupport", () => ({
-  hasWebGLSupport: () => false,
-  prefersReducedMotion: () => true,
-  useWebGLSupported: () => false,
-  usePrefersReducedMotion: () => true,
-}));
-
 vi.mock("qrcode", () => ({
   default: {
     toDataURL: vi.fn().mockResolvedValue("data:image/png;base64,ROSAYABAQR"),
@@ -70,7 +63,6 @@ describe("Rosayaba Brand, Assets, NOM-051 Labels & Interactive 3D Experience", (
       screen.getByRole("heading", { level: 1, name: /Rosayaba/i }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("rosayaba-static-bg")).toBeInTheDocument();
-    expect(screen.getByTestId("jar-3d-fallback")).toBeInTheDocument();
     expect(
       screen.getByTestId("scroll-frame-canvas-viaje-artesanal"),
     ).toBeInTheDocument();

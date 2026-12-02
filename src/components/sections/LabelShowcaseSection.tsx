@@ -1,30 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Download, FileCheck2, Package, ShieldCheck } from "lucide-react";
 import { NUTRITION_NOM051 } from "@/data/rosayaba";
-import {
-  usePrefersReducedMotion,
-  useWebGLSupported,
-} from "@/components/three/webglSupport";
-import { JarShowcaseFallback } from "@/components/three/JarShowcaseFallback";
-
-const JarShowcase3D = dynamic(
-  () => import("@/components/three/JarShowcase3D"),
-  {
-    ssr: false,
-    loading: () => <JarShowcaseFallback />,
-  },
-);
 
 type LabelViewTab = "envolvente" | "vertical" | "nutricion";
 
 export function LabelShowcaseSection() {
   const [tab, setTab] = useState<LabelViewTab>("envolvente");
-  const webglReady = useWebGLSupported();
-  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <section id="etiqueta" className="relative z-10 py-20 sm:py-28">
@@ -252,43 +236,84 @@ export function LabelShowcaseSection() {
             )}
           </div>
 
-          {/* Bottom Split: 360° Interactive 3D 40ml Jar + Real Jar Batch Photo */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            <div className="overflow-hidden rounded-3xl border-2 border-[#939947]/35 bg-[#241C14] lg:col-span-6">
-              <div className="h-[340px] w-full sm:h-[380px]">
-                {webglReady ? (
-                  <JarShowcase3D reducedMotion={reducedMotion} />
-                ) : (
-                  <JarShowcaseFallback />
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#939947]/30 bg-[#FFFDF7] lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full">
+          {/* Bottom Split: Real 40ml Jar Photo + Packaging & Brand Specs */}
+          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-3xl border border-[#939947]/30 bg-[#FFFDF7] lg:col-span-7">
+              <div className="relative h-full min-h-[280px] w-full sm:min-h-[340px]">
                 <Image
                   src="/brand/frascos-reales.webp"
                   alt="Lote real de frascos mieleros de vidrio de 40 ml con tapa blanca de Rosayaba"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
-                <span className="font-mono-code absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#241C14]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FFE04A] backdrop-blur-md">
+                <span className="font-mono-code absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#241C14]/88 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FFE04A]">
                   <Package className="h-3.5 w-3.5" />
                   Envase Real · 40 ml
                 </span>
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-2xl font-bold text-[#241C14]">
-                  Presentación en frasco mielero de vidrio (40 ml)
+            </div>
+
+            <div className="flex flex-col justify-between rounded-3xl border border-[#939947]/30 bg-[#241C14] p-6 text-[#FCF8EE] sm:p-7 lg:col-span-5">
+              <div>
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFE04A]">
+                  Ficha de empaque artesanal
+                </p>
+                <h3 className="font-display mt-2 text-2xl font-bold text-[#FCF8EE] sm:text-3xl">
+                  Frasco mielero de vidrio (40 ml)
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#3B3024]/85 sm:text-sm">
+                <p className="mt-3 text-xs leading-relaxed text-[#FCF8EE]/80 sm:text-sm">
                   Vidrio reutilizable tipo panal con tapa hermética blanca,
                   diseñado para conservar intactos los aromas de la guayaba
                   fresca y el chipotle ahumado, vestido con nuestra etiqueta de{" "}
-                  <strong>2.5 cm</strong> impresa a 300 DPI.
+                  <strong className="text-[#FFF994]">2.5 cm</strong> impresa a
+                  300 DPI.
                 </p>
+
+                <dl className="mt-5 grid grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-2xl border border-[#FFF994]/15 bg-[#35291E] p-3">
+                    <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[#FFE04A]">
+                      Contenido neto
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#FCF8EE]">
+                      40 ml (~45 g)
+                    </dd>
+                  </div>
+                  <div className="rounded-2xl border border-[#FFF994]/15 bg-[#35291E] p-3">
+                    <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[#FFE04A]">
+                      Etiqueta máxima
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#FCF8EE]">
+                      2.5 cm · 300 DPI
+                    </dd>
+                  </div>
+                  <div className="rounded-2xl border border-[#FFF994]/15 bg-[#35291E] p-3">
+                    <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[#FFE04A]">
+                      Normativa
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#FCF8EE]">
+                      NOM-051 · 2 Sellos
+                    </dd>
+                  </div>
+                  <div className="rounded-2xl border border-[#FFF994]/15 bg-[#35291E] p-3">
+                    <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[#FFE04A]">
+                      Alérgeno
+                    </dt>
+                    <dd className="mt-1 font-semibold text-[#FCF8EE]">
+                      Mostaza
+                    </dd>
+                  </div>
+                </dl>
               </div>
+
+              <a
+                href="/brand/rosayaba-isotipo.png"
+                download="rosayaba-isotipo-transparente.png"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFE04A] px-5 py-3 text-xs font-bold text-[#241C14] transition hover:bg-[#FFF994]"
+              >
+                <Download className="h-4 w-4" />
+                Descargar isotipo sin fondo (PNG)
+              </a>
             </div>
           </div>
         </div>
